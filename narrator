@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Toggle narration on/off for current and future Claude Code sessions.
+set -euo pipefail
+FLAG="$HOME/.claude/narrator_enabled"
+mkdir -p "$(dirname "$FLAG")"
+
+cmd="${1:-status}"
+case "$cmd" in
+  on)
+    touch "$FLAG"
+    echo "narrator: ON"
+    ;;
+  off)
+    rm -f "$FLAG"
+    echo "narrator: OFF"
+    ;;
+  toggle)
+    if [[ -f "$FLAG" ]]; then rm -f "$FLAG"; echo "narrator: OFF"
+    else touch "$FLAG"; echo "narrator: ON"; fi
+    ;;
+  status|*)
+    if [[ -f "$FLAG" ]]; then echo "narrator: ON"; else echo "narrator: OFF"; fi
+    ;;
+esac
